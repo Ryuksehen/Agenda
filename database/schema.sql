@@ -26,14 +26,17 @@ CREATE TABLE IF NOT EXISTS eventos (
     titulo VARCHAR(150) NOT NULL,
     descripcion TEXT,
     fecha_inicio TIMESTAMP NOT NULL,
-    fecha_fin TIMESTAMP NOT NULL,
+    fecha_fin TIMESTAMP,
     prioridad VARCHAR(10) NOT NULL DEFAULT 'media',
+    estado VARCHAR(12) NOT NULL DEFAULT 'pendiente',
     usuario_id INTEGER NOT NULL REFERENCES usuarios(id) ON DELETE CASCADE,
     categoria_id INTEGER REFERENCES categorias(id) ON DELETE SET NULL,
     creado_en TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    actualizado_en TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
     CONSTRAINT chk_eventos_titulo_no_vacio CHECK (char_length(trim(titulo)) > 0),
-    CONSTRAINT chk_eventos_rango_fechas CHECK (fecha_fin >= fecha_inicio),
-    CONSTRAINT chk_eventos_prioridad CHECK (prioridad IN ('baja', 'media', 'alta'))
+    CONSTRAINT chk_eventos_rango_fechas CHECK (fecha_fin IS NULL OR fecha_fin >= fecha_inicio),
+    CONSTRAINT chk_eventos_prioridad CHECK (prioridad IN ('baja', 'media', 'alta')),
+    CONSTRAINT chk_eventos_estado CHECK (estado IN ('pendiente', 'completado'))
 );
 
 CREATE INDEX IF NOT EXISTS idx_categorias_usuario_id
@@ -79,6 +82,7 @@ INSERT INTO eventos (
     fecha_inicio,
     fecha_fin,
     prioridad,
+    estado,
     usuario_id,
     categoria_id
 )
@@ -88,6 +92,7 @@ SELECT
     v.fecha_inicio,
     v.fecha_fin,
     v.prioridad,
+    v.estado,
     u.id,
     c.id
 FROM (
@@ -98,6 +103,7 @@ FROM (
             TIMESTAMP '2026-12-01 14:00:00',
             TIMESTAMP '2026-12-01 15:00:00',
             'alta',
+            'completado',
             'ana@example.com',
             'Trabajo'
         ),
@@ -107,6 +113,7 @@ FROM (
             TIMESTAMP '2026-12-03 13:30:00',
             TIMESTAMP '2026-12-03 14:30:00',
             'media',
+            'pendiente',
             'ana@example.com',
             'Personal'
         ),
@@ -116,15 +123,17 @@ FROM (
             TIMESTAMP '2026-12-07 18:00:00',
             TIMESTAMP '2026-12-07 20:00:00',
             'alta',
+            'pendiente',
             'ana@example.com',
             'Estudio'
         ),
         (
-            'Recordatorio sin categoría',
+            'Recordatorio sin categoría ni hora fin',
             NULL,
             TIMESTAMP '2026-12-10 12:00:00',
-            TIMESTAMP '2026-12-10 12:30:00',
+            CAST(NULL AS TIMESTAMP),
             'baja',
+            'pendiente',
             'ana@example.com',
             NULL
         ),
@@ -134,6 +143,7 @@ FROM (
             TIMESTAMP '2026-12-12 16:00:00',
             TIMESTAMP '2026-12-12 17:30:00',
             'alta',
+            'pendiente',
             'carlos@example.com',
             'Proyectos'
         ),
@@ -143,6 +153,7 @@ FROM (
             TIMESTAMP '2026-12-14 11:00:00',
             TIMESTAMP '2026-12-14 11:45:00',
             'media',
+            'pendiente',
             'carlos@example.com',
             'Salud'
         )
@@ -152,6 +163,7 @@ FROM (
     fecha_inicio,
     fecha_fin,
     prioridad,
+    estado,
     email,
     categoria_nombre
 )
