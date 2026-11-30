@@ -56,6 +56,7 @@ class FakeAgendaRepository implements AgendaRepository {
       fechaInicio: evento.fechaInicio,
       fechaFin: evento.fechaFin,
       prioridad: evento.prioridad,
+      estado: evento.estado,
       categoriaId: evento.categoriaId,
     );
     _eventos.add(creado);

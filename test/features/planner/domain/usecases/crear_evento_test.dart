@@ -1,5 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:gestor_agenda/core/errors/failures.dart';
+import 'package:gestor_agenda/features/planner/domain/entities/estado_evento.dart';
 import 'package:gestor_agenda/features/planner/domain/entities/evento.dart';
 import 'package:gestor_agenda/features/planner/domain/usecases/crear_evento.dart';
 
@@ -28,6 +29,31 @@ void main() {
       expect(creado.id, 1);
       expect(creado.titulo, 'Reunión de equipo');
       expect(repository.eventos, hasLength(1));
+    });
+
+    test('crea un evento sin fecha de fin', () async {
+      final sinFin = Evento(
+        titulo: 'Recordatorio',
+        fechaInicio: DateTime(2026, 12, 1, 9),
+      );
+
+      final creado = await crearEvento(sinFin);
+
+      expect(creado.fechaFin, isNull);
+      expect(creado.estado, EstadoEvento.pendiente);
+    });
+
+    test('conserva el estado al crear un evento', () async {
+      final completado = Evento(
+        titulo: 'Reunión pasada',
+        fechaInicio: DateTime(2026, 12, 1, 9),
+        fechaFin: DateTime(2026, 12, 1, 10),
+        estado: EstadoEvento.completado,
+      );
+
+      final creado = await crearEvento(completado);
+
+      expect(creado.estado, EstadoEvento.completado);
     });
 
     test('rechaza un título vacío', () async {

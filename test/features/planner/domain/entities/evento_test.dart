@@ -1,5 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:gestor_agenda/features/planner/domain/entities/categoria.dart';
+import 'package:gestor_agenda/features/planner/domain/entities/estado_evento.dart';
 import 'package:gestor_agenda/features/planner/domain/entities/evento.dart';
 import 'package:gestor_agenda/features/planner/domain/entities/prioridad.dart';
 
@@ -37,6 +38,41 @@ void main() {
       );
 
       expect(evento.prioridad, Prioridad.media);
+    });
+
+    test('usa estado pendiente por defecto', () {
+      final evento = Evento(
+        titulo: 'Reunión de equipo',
+        fechaInicio: inicio,
+        fechaFin: fin,
+      );
+
+      expect(evento.estado, EstadoEvento.pendiente);
+    });
+
+    test('permite fecha de fin nula', () {
+      final evento = Evento(
+        titulo: 'Recordatorio',
+        fechaInicio: inicio,
+      );
+
+      expect(evento.fechaFin, isNull);
+    });
+
+    test('dos eventos con estado distinto no son iguales', () {
+      final pendiente = Evento(
+        titulo: 'Reunión de equipo',
+        fechaInicio: inicio,
+        fechaFin: fin,
+      );
+      final completado = Evento(
+        titulo: 'Reunión de equipo',
+        fechaInicio: inicio,
+        fechaFin: fin,
+        estado: EstadoEvento.completado,
+      );
+
+      expect(pendiente, isNot(equals(completado)));
     });
 
     test('dos eventos con los mismos datos son iguales', () {

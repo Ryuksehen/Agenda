@@ -16,7 +16,8 @@ void validarEvento(Evento evento) {
     );
   }
 
-  if (evento.fechaFin.isBefore(evento.fechaInicio)) {
+  final fechaFin = evento.fechaFin;
+  if (fechaFin != null && fechaFin.isBefore(evento.fechaInicio)) {
     throw const ValidationFailure(
       'La fecha de fin no puede ser anterior a la fecha de inicio.',
     );

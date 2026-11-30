@@ -1,5 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:gestor_agenda/core/errors/failures.dart';
+import 'package:gestor_agenda/features/planner/domain/entities/estado_evento.dart';
 import 'package:gestor_agenda/features/planner/domain/entities/evento.dart';
 import 'package:gestor_agenda/features/planner/domain/entities/prioridad.dart';
 import 'package:gestor_agenda/features/planner/domain/usecases/actualizar_evento.dart';
@@ -37,6 +38,33 @@ void main() {
       expect(resultado.titulo, 'Reunión de equipo (actualizada)');
       expect(repository.eventos.single.titulo, 'Reunión de equipo (actualizada)');
       expect(repository.eventos.single.prioridad, Prioridad.alta);
+    });
+
+    test('permite marcar un evento como completado', () async {
+      final completado = Evento(
+        id: 1,
+        titulo: 'Reunión de equipo',
+        fechaInicio: DateTime(2026, 12, 1, 9),
+        fechaFin: DateTime(2026, 12, 1, 10),
+        estado: EstadoEvento.completado,
+      );
+
+      final resultado = await actualizarEvento(completado);
+
+      expect(resultado.estado, EstadoEvento.completado);
+      expect(repository.eventos.single.estado, EstadoEvento.completado);
+    });
+
+    test('permite quitar la fecha de fin', () async {
+      final sinFin = Evento(
+        id: 1,
+        titulo: 'Reunión de equipo',
+        fechaInicio: DateTime(2026, 12, 1, 9),
+      );
+
+      final resultado = await actualizarEvento(sinFin);
+
+      expect(resultado.fechaFin, isNull);
     });
 
     test('rechaza un evento sin id', () async {
@@ -77,6 +105,20 @@ void main() {
       await expectLater(
         actualizarEvento(invalido),
         throwsA(isA<ValidationFailure>()),
+      );
+    });
+
+    test('propaga un evento inexistente', () async {
+      final inexistente = Evento(
+        id: 99,
+        titulo: 'Evento que no existe',
+        fechaInicio: DateTime(2026, 12, 1, 9),
+        fechaFin: DateTime(2026, 12, 1, 10),
+      );
+
+      await expectLater(
+        actualizarEvento(inexistente),
+        throwsA(isA<NotFoundFailure>()),
       );
     });
 

@@ -1,3 +1,4 @@
+import 'estado_evento.dart';
 import 'prioridad.dart';
 
 /// Evento de la agenda.
@@ -9,8 +10,9 @@ class Evento {
   final String titulo;
   final String? descripcion;
   final DateTime fechaInicio;
-  final DateTime fechaFin;
+  final DateTime? fechaFin;
   final Prioridad prioridad;
+  final EstadoEvento estado;
   final int? categoriaId;
 
   const Evento({
@@ -18,8 +20,9 @@ class Evento {
     required this.titulo,
     this.descripcion,
     required this.fechaInicio,
-    required this.fechaFin,
+    this.fechaFin,
     this.prioridad = Prioridad.media,
+    this.estado = EstadoEvento.pendiente,
     this.categoriaId,
   });
 
@@ -36,6 +39,7 @@ class Evento {
           fechaInicio == other.fechaInicio &&
           fechaFin == other.fechaFin &&
           prioridad == other.prioridad &&
+          estado == other.estado &&
           categoriaId == other.categoriaId;
 
   @override
@@ -46,6 +50,7 @@ class Evento {
         fechaInicio,
         fechaFin,
         prioridad,
+        estado,
         categoriaId,
       );
 
