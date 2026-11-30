@@ -10,7 +10,7 @@ void validarEvento(Evento evento) {
     throw const ValidationFailure('El título es obligatorio.');
   }
 
-  if (titulo.length > 150) {
+  if (evento.titulo.length > 150) {
     throw const ValidationFailure(
       'El título no puede superar los 150 caracteres.',
     );

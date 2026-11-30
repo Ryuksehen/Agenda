@@ -1,3 +1,5 @@
+import 'package:gestor_agenda/core/errors/failures.dart';
+
 import '../entities/evento.dart';
 import '../repositories/agenda_repository.dart';
 import 'validar_evento.dart';
@@ -9,6 +11,12 @@ class CrearEvento {
   CrearEvento(this._repository);
 
   Future<Evento> call(Evento evento) async {
+    if (!evento.esNuevo) {
+      throw const ValidationFailure(
+        'El evento ya tiene un id; use ActualizarEvento.',
+      );
+    }
+
     validarEvento(evento);
     return _repository.crearEvento(evento);
   }

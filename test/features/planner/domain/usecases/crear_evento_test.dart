@@ -77,6 +77,30 @@ void main() {
       );
     });
 
+    test('rechaza un título que supera 150 caracteres contando espacios',
+        () async {
+      final titulo = '${'a' * 149}     ';
+
+      await expectLater(
+        crearEvento(eventoValido(titulo: titulo)),
+        throwsA(isA<ValidationFailure>()),
+      );
+    });
+
+    test('rechaza un evento que ya tiene id', () async {
+      final conId = Evento(
+        id: 5,
+        titulo: 'Reunión de equipo',
+        fechaInicio: DateTime(2026, 12, 1, 9),
+        fechaFin: DateTime(2026, 12, 1, 10),
+      );
+
+      await expectLater(
+        crearEvento(conId),
+        throwsA(isA<ValidationFailure>()),
+      );
+    });
+
     test('rechaza una fecha de fin anterior a la de inicio', () async {
       final evento = Evento(
         titulo: 'Reunión de equipo',
