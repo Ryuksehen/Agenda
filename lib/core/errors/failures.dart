@@ -13,14 +13,12 @@ abstract class Failure implements Exception {
 
 /// Error producido por la API o por la base de datos.
 class ServerFailure extends Failure {
-  const ServerFailure([String mensaje = 'Ocurrió un error en el servidor.'])
-      : super(mensaje);
+  const ServerFailure([super.mensaje = 'Ocurrió un error en el servidor.']);
 }
 
 /// No hay conexión o la petición agotó el tiempo de espera.
 class NetworkFailure extends Failure {
-  const NetworkFailure([String mensaje = 'No hay conexión con el servidor.'])
-      : super(mensaje);
+  const NetworkFailure([super.mensaje = 'No hay conexión con el servidor.']);
 }
 
 /// Los datos enviados no cumplen las reglas del dominio.
@@ -30,6 +28,5 @@ class ValidationFailure extends Failure {
 
 /// El recurso solicitado no existe.
 class NotFoundFailure extends Failure {
-  const NotFoundFailure([String mensaje = 'El recurso solicitado no existe.'])
-      : super(mensaje);
+  const NotFoundFailure([super.mensaje = 'El recurso solicitado no existe.']);
 }
