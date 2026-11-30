@@ -5,7 +5,7 @@
 abstract final class ApiConstants {
   static const String baseUrl = String.fromEnvironment(
     'API_URL',
-    defaultValue: 'http://localhost:8000',
+    defaultValue: 'https://agenda-hs33.onrender.com',
   );
 
   static const String healthEndpoint = '/health';
