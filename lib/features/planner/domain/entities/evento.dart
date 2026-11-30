@@ -29,6 +29,33 @@ class Evento {
   /// Un evento es nuevo cuando todavía no tiene id asignado por la base.
   bool get esNuevo => id == null;
 
+  /// Devuelve una copia con los campos indicados reemplazados.
+  ///
+  /// Los campos omitidos conservan su valor actual. Los campos nullable
+  /// (`id`, `descripcion`, `fechaFin`, `categoriaId`) no se limpian pasando
+  /// `null`; para eso se debe construir un [Evento] nuevo.
+  Evento copyWith({
+    int? id,
+    String? titulo,
+    String? descripcion,
+    DateTime? fechaInicio,
+    DateTime? fechaFin,
+    Prioridad? prioridad,
+    EstadoEvento? estado,
+    int? categoriaId,
+  }) {
+    return Evento(
+      id: id ?? this.id,
+      titulo: titulo ?? this.titulo,
+      descripcion: descripcion ?? this.descripcion,
+      fechaInicio: fechaInicio ?? this.fechaInicio,
+      fechaFin: fechaFin ?? this.fechaFin,
+      prioridad: prioridad ?? this.prioridad,
+      estado: estado ?? this.estado,
+      categoriaId: categoriaId ?? this.categoriaId,
+    );
+  }
+
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||

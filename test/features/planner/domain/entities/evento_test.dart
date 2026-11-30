@@ -113,6 +113,51 @@ void main() {
 
       expect(primero, isNot(equals(segundo)));
     });
+
+    test('copyWith cambia solo los campos indicados', () {
+      final original = Evento(
+        id: 1,
+        titulo: 'Reunión de equipo',
+        descripcion: 'Revisión semanal',
+        fechaInicio: inicio,
+        fechaFin: fin,
+        prioridad: Prioridad.alta,
+        estado: EstadoEvento.pendiente,
+        categoriaId: 2,
+      );
+
+      final copia = original.copyWith(
+        titulo: 'Reunión actualizada',
+        fechaFin: DateTime(2026, 12, 1, 11),
+        prioridad: Prioridad.media,
+        estado: EstadoEvento.completado,
+      );
+
+      expect(copia.id, 1);
+      expect(copia.titulo, 'Reunión actualizada');
+      expect(copia.descripcion, 'Revisión semanal');
+      expect(copia.fechaInicio, inicio);
+      expect(copia.fechaFin, DateTime(2026, 12, 1, 11));
+      expect(copia.prioridad, Prioridad.media);
+      expect(copia.estado, EstadoEvento.completado);
+      expect(copia.categoriaId, 2);
+    });
+
+    test('copyWith permite marcar un evento como completado', () {
+      final original = Evento(
+        id: 1,
+        titulo: 'Reunión de equipo',
+        fechaInicio: inicio,
+        fechaFin: fin,
+      );
+
+      final completado = original.copyWith(estado: EstadoEvento.completado);
+
+      expect(completado.estado, EstadoEvento.completado);
+      expect(completado.titulo, original.titulo);
+      expect(completado.fechaInicio, original.fechaInicio);
+      expect(completado.fechaFin, original.fechaFin);
+    });
   });
 
   group('Categoria', () {
