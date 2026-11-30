@@ -27,7 +27,12 @@ class AgendaRemoteDataSourceImpl implements AgendaRemoteDataSource {
 
   @override
   Future<List<EventoModel>> listarEventos() async {
-    final response = await _client.get<dynamic>(ApiConstants.eventosEndpoint);
+    final response = await _client.get<dynamic>(
+      ApiConstants.eventosEndpoint,
+      queryParameters: const <String, dynamic>{
+        'usuario_id': ApiConstants.defaultUsuarioId,
+      },
+    );
     final items = _expectList(response.data, 'eventos');
     return items.map(EventoModel.fromJson).toList();
   }
@@ -73,6 +78,9 @@ class AgendaRemoteDataSourceImpl implements AgendaRemoteDataSource {
   Future<List<CategoriaModel>> obtenerCategorias() async {
     final response = await _client.get<dynamic>(
       ApiConstants.categoriasEndpoint,
+      queryParameters: const <String, dynamic>{
+        'usuario_id': ApiConstants.defaultUsuarioId,
+      },
     );
     final items = _expectList(response.data, 'categorías');
     return items.map(CategoriaModel.fromJson).toList();

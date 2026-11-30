@@ -13,9 +13,13 @@ import 'package:gestor_agenda/features/planner/domain/entities/prioridad.dart';
 ///
 /// Uso:
 ///   dart run tool/prueba_neon.dart
+///   dart run tool/prueba_neon.dart --limpiar
 ///   dart run --define=API_URL=https://tu-api.onrender.com tool/prueba_neon.dart
-Future<void> main() async {
-  stdout.writeln('=== Prueba de integración contra API: ${ApiConstants.baseUrl} ===');
+Future<void> main(List<String> args) async {
+  final limpiar = args.contains('--limpiar');
+  stdout.writeln(
+    '=== Prueba de integración contra API: ${ApiConstants.baseUrl} ===',
+  );
 
   final client = DioClient();
   final dataSource = AgendaRemoteDataSourceImpl(client: client);
@@ -56,9 +60,14 @@ Future<void> main() async {
     );
 
     final idCreado = creado.id;
-    if (idCreado != null) {
+    if (limpiar && idCreado != null) {
       await repository.eliminarEvento(idCreado);
-      stdout.writeln('5. Evento eliminado id=$idCreado');
+      stdout.writeln('5. Evento eliminado id=$idCreado (--limpiar)');
+    } else {
+      stdout.writeln(
+        '5. Evento conservado en Neon con id=$idCreado '
+        '(usa --limpiar para eliminarlo al finalizar)',
+      );
     }
 
     stdout.writeln('=== Prueba completada correctamente ===');
