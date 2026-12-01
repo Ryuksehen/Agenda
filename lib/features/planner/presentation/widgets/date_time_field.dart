@@ -96,7 +96,6 @@ class DateTimeField extends StatelessWidget {
 
         return Semantics(
           button: true,
-          label: '$label, ${actual == null ? hint : texto}',
           child: InkWell(
             onTap: enabled ? seleccionar : null,
             borderRadius: BorderRadius.circular(AppTheme.radiusMd),

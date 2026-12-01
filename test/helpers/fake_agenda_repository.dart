@@ -11,8 +11,8 @@ class FakeAgendaRepository implements AgendaRepository {
     List<Evento>? eventos,
     List<Categoria>? categorias,
     this.fallo,
-  })  : _eventos = List<Evento>.of(eventos ?? const <Evento>[]),
-        _categorias = List<Categoria>.of(categorias ?? const <Categoria>[]) {
+  }) : _eventos = List<Evento>.of(eventos ?? const <Evento>[]),
+       _categorias = List<Categoria>.of(categorias ?? const <Categoria>[]) {
     for (final evento in _eventos) {
       final id = evento.id;
       if (id != null && id >= _siguienteId) {
@@ -25,7 +25,7 @@ class FakeAgendaRepository implements AgendaRepository {
   final List<Categoria> _categorias;
 
   /// Si se asigna, todas las operaciones lanzan este fallo.
-  Failure? fallo;
+  Object? fallo;
 
   int _siguienteId = 1;
 

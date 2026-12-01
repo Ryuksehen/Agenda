@@ -53,109 +53,112 @@ class EventCard extends StatelessWidget {
     final categoriaColor = _colorCategoria();
     final descripcion = evento.descripcion?.trim();
 
-    return Card(
-      clipBehavior: Clip.antiAlias,
-      child: InkWell(
-        onTap: onTap,
-        child: IntrinsicHeight(
-          child: Row(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: <Widget>[
-              Container(width: 4, color: prioridadColor),
-              Expanded(
-                child: Padding(
-                  padding: const EdgeInsets.all(AppTheme.spacingMd),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: <Widget>[
-                      Row(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: <Widget>[
-                          Expanded(
-                            child: Text(
-                              evento.titulo,
-                              maxLines: 2,
-                              overflow: TextOverflow.ellipsis,
-                              style: theme.textTheme.titleMedium?.copyWith(
-                                decoration: _completado
-                                    ? TextDecoration.lineThrough
-                                    : null,
-                                color: _completado
-                                    ? colors.onSurfaceVariant
-                                    : colors.onSurface,
+    return Semantics(
+      button: onTap != null,
+      child: Card(
+        clipBehavior: Clip.antiAlias,
+        child: InkWell(
+          onTap: onTap,
+          child: IntrinsicHeight(
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: <Widget>[
+                Container(width: 4, color: prioridadColor),
+                Expanded(
+                  child: Padding(
+                    padding: const EdgeInsets.all(AppTheme.spacingMd),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: <Widget>[
+                        Row(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: <Widget>[
+                            Expanded(
+                              child: Text(
+                                evento.titulo,
+                                maxLines: 2,
+                                overflow: TextOverflow.ellipsis,
+                                style: theme.textTheme.titleMedium?.copyWith(
+                                  decoration: _completado
+                                      ? TextDecoration.lineThrough
+                                      : null,
+                                  color: _completado
+                                      ? colors.onSurfaceVariant
+                                      : colors.onSurface,
+                                ),
                               ),
                             ),
-                          ),
-                          if (onToggleCompletado != null) ...<Widget>[
-                            const SizedBox(width: AppTheme.spacingSm),
-                            IconButton(
-                              tooltip: _completado
-                                  ? 'Marcar como pendiente'
-                                  : 'Marcar como completado',
-                              onPressed: onToggleCompletado,
-                              icon: Icon(
-                                _completado
-                                    ? Icons.check_circle
-                                    : Icons.radio_button_unchecked,
-                                color: _completado
-                                    ? colors.primary
-                                    : colors.onSurfaceVariant,
+                            if (onToggleCompletado != null) ...<Widget>[
+                              const SizedBox(width: AppTheme.spacingSm),
+                              IconButton(
+                                tooltip: _completado
+                                    ? 'Marcar como pendiente'
+                                    : 'Marcar como completado',
+                                onPressed: onToggleCompletado,
+                                icon: Icon(
+                                  _completado
+                                      ? Icons.check_circle
+                                      : Icons.radio_button_unchecked,
+                                  color: _completado
+                                      ? colors.primary
+                                      : colors.onSurfaceVariant,
+                                ),
+                              ),
+                            ],
+                          ],
+                        ),
+                        const SizedBox(height: AppTheme.spacingXs),
+                        Row(
+                          children: <Widget>[
+                            Icon(
+                              Icons.schedule_outlined,
+                              size: 16,
+                              color: colors.onSurfaceVariant,
+                            ),
+                            const SizedBox(width: AppTheme.spacingXs),
+                            Expanded(
+                              child: Text(
+                                formatearRangoFechas(
+                                  evento.fechaInicio,
+                                  evento.fechaFin,
+                                ),
+                                style: theme.textTheme.bodySmall,
                               ),
                             ),
                           ],
-                        ],
-                      ),
-                      const SizedBox(height: AppTheme.spacingXs),
-                      Row(
-                        children: <Widget>[
-                          Icon(
-                            Icons.schedule_outlined,
-                            size: 16,
-                            color: colors.onSurfaceVariant,
-                          ),
-                          const SizedBox(width: AppTheme.spacingXs),
-                          Expanded(
-                            child: Text(
-                              formatearRangoFechas(
-                                evento.fechaInicio,
-                                evento.fechaFin,
-                              ),
-                              style: theme.textTheme.bodySmall,
+                        ),
+                        if (descripcion != null &&
+                            descripcion.isNotEmpty) ...<Widget>[
+                          const SizedBox(height: AppTheme.spacingSm),
+                          Text(
+                            descripcion,
+                            maxLines: 2,
+                            overflow: TextOverflow.ellipsis,
+                            style: theme.textTheme.bodyMedium?.copyWith(
+                              color: colors.onSurfaceVariant,
                             ),
                           ),
                         ],
-                      ),
-                      if (descripcion != null &&
-                          descripcion.isNotEmpty) ...<Widget>[
                         const SizedBox(height: AppTheme.spacingSm),
-                        Text(
-                          descripcion,
-                          maxLines: 2,
-                          overflow: TextOverflow.ellipsis,
-                          style: theme.textTheme.bodyMedium?.copyWith(
-                            color: colors.onSurfaceVariant,
-                          ),
+                        Wrap(
+                          spacing: AppTheme.spacingSm,
+                          runSpacing: AppTheme.spacingXs,
+                          crossAxisAlignment: WrapCrossAlignment.center,
+                          children: <Widget>[
+                            PrioridadChip(prioridad: evento.prioridad),
+                            if (categoriaActual != null)
+                              _CategoriaBadge(
+                                nombre: categoriaActual.nombre,
+                                color: categoriaColor ?? colors.primary,
+                              ),
+                          ],
                         ),
                       ],
-                      const SizedBox(height: AppTheme.spacingSm),
-                      Wrap(
-                        spacing: AppTheme.spacingSm,
-                        runSpacing: AppTheme.spacingXs,
-                        crossAxisAlignment: WrapCrossAlignment.center,
-                        children: <Widget>[
-                          PrioridadChip(prioridad: evento.prioridad),
-                          if (categoriaActual != null)
-                            _CategoriaBadge(
-                              nombre: categoriaActual.nombre,
-                              color: categoriaColor ?? colors.primary,
-                            ),
-                        ],
-                      ),
-                    ],
+                    ),
                   ),
                 ),
-              ),
-            ],
+              ],
+            ),
           ),
         ),
       ),
@@ -171,7 +174,8 @@ class _CategoriaBadge extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final textTheme = Theme.of(context).textTheme;
+    final theme = Theme.of(context);
+    final textTheme = theme.textTheme;
 
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
@@ -189,11 +193,15 @@ class _CategoriaBadge extends StatelessWidget {
             decoration: BoxDecoration(color: color, shape: BoxShape.circle),
           ),
           const SizedBox(width: 6),
-          Text(
-            nombre,
-            style: textTheme.labelMedium?.copyWith(
-              color: color,
-              fontWeight: FontWeight.w600,
+          Flexible(
+            child: Text(
+              nombre,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: textTheme.labelMedium?.copyWith(
+                color: theme.colorScheme.onSurface,
+                fontWeight: FontWeight.w600,
+              ),
             ),
           ),
         ],
