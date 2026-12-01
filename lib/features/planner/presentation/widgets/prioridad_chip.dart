@@ -16,6 +16,7 @@ class PrioridadChip extends StatelessWidget {
 
     return Semantics(
       label: 'Prioridad ${palette.etiqueta}',
+      excludeSemantics: true,
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
         decoration: BoxDecoration(
