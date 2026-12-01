@@ -11,8 +11,8 @@ Aplicación Flutter (Android + Web) construida con **Clean Architecture**, base 
 | Repositorio | https://github.com/Ryuksehen/Agenda |
 | API (Swagger) | https://agenda-hs33.onrender.com/docs |
 | Estado de la API | https://agenda-hs33.onrender.com/health · conexión a Neon: [`/health/db`](https://agenda-hs33.onrender.com/health/db) |
-| Web | Pendiente · fase 3 |
-| APK | Pendiente · fase 3 (pestaña **Releases → v1.0.0**) |
+| Web | https://ryuksehen.github.io/Agenda/ |
+| APK | [Descargar `gestor-agenda-v1.0.0.apk`](https://github.com/Ryuksehen/Agenda/releases/download/v1.0.0/gestor-agenda-v1.0.0.apk) · [Release v1.0.0](https://github.com/Ryuksehen/Agenda/releases/tag/v1.0.0) |
 
 > La API está en el plan gratuito de Render: se duerme tras unos minutos sin uso y la primera petición tarda entre 30 y 50 s en despertarla. La app espera hasta 60 s, así que la primera carga puede demorar; las siguientes son inmediatas. Antes de una demostración, abre `/health` para despertarla.
 
@@ -298,10 +298,10 @@ flutter build apk --release
 ```
 
 ```powershell
-flutter build web --release
+flutter build web --release --base-href /Agenda/ --no-tree-shake-icons
 ```
 
-El APK queda en `build/app/outputs/flutter-apk/app-release.apk` y se adjunta en **Releases → Draft a new release → tag v1.0.0**. La carpeta `build/web` se sube a Netlify.
+El APK queda en `build/app/outputs/flutter-apk/app-release.apk` y se adjunta en **Releases → Draft a new release → tag v1.0.0**. El contenido de `build/web` (más un archivo vacío `.nojekyll`) se publica en la rama `gh-pages`, que GitHub Pages sirve en https://ryuksehen.github.io/Agenda/. Esa rama solo contiene la web compilada; nunca se fusiona con `develop` ni con `main`.
 
 ### Así debe verse `main` al final
 
