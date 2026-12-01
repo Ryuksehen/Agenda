@@ -231,6 +231,7 @@ class _EventoFormPageState extends State<EventoFormPage> {
                     ),
                     const SizedBox(height: AppTheme.spacingLg),
                     DropdownButtonFormField<int?>(
+                      isExpanded: true,
                       initialValue: state.categorias.any(
                             (c) => c.id == _categoriaId,
                           )
