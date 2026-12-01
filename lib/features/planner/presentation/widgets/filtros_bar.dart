@@ -6,7 +6,10 @@ import 'package:gestor_agenda/features/planner/domain/entities/prioridad.dart';
 
 import 'prioridad_palette.dart';
 
-/// Barra horizontal de filtros por prioridad, estado y categoría.
+/// Barra de filtros por prioridad, estado y categoría.
+///
+/// Usa [Wrap] para que todos los filtros sigan visibles en pantallas
+/// angostas, en lugar de esconderlos en un scroll horizontal.
 class FiltrosBar extends StatelessWidget {
   const FiltrosBar({
     super.key,
@@ -37,24 +40,24 @@ class FiltrosBar extends StatelessWidget {
     final theme = Theme.of(context);
     final colors = theme.colorScheme;
 
-    return SingleChildScrollView(
-      scrollDirection: Axis.horizontal,
+    return Padding(
       padding: const EdgeInsets.symmetric(
         horizontal: AppTheme.spacingMd,
         vertical: AppTheme.spacingSm,
       ),
-      child: Row(
+      child: Wrap(
+        spacing: AppTheme.spacingSm,
+        runSpacing: AppTheme.spacingXs,
+        crossAxisAlignment: WrapCrossAlignment.center,
         children: <Widget>[
-          for (final valor in Prioridad.values) ...<Widget>[
+          for (final valor in Prioridad.values)
             _FiltroPrioridad(
               prioridad: valor,
               seleccionada: prioridad == valor,
               onSelected: () =>
                   onPrioridadChanged(prioridad == valor ? null : valor),
             ),
-            const SizedBox(width: AppTheme.spacingSm),
-          ],
-          for (final valor in EstadoEvento.values) ...<Widget>[
+          for (final valor in EstadoEvento.values)
             FilterChip(
               label: Text(
                 valor == EstadoEvento.pendiente ? 'Pendientes' : 'Completados',
@@ -73,21 +76,17 @@ class FiltrosBar extends StatelessWidget {
               showCheckmark: false,
               visualDensity: VisualDensity.compact,
             ),
-            const SizedBox(width: AppTheme.spacingSm),
-          ],
           _CategoriaDropdown(
             categorias: categorias,
             categoriaId: categoriaId,
             onChanged: onCategoriaChanged,
           ),
-          if (_hayFiltros && onLimpiar != null) ...<Widget>[
-            const SizedBox(width: AppTheme.spacingSm),
+          if (_hayFiltros && onLimpiar != null)
             TextButton.icon(
               onPressed: onLimpiar,
               icon: const Icon(Icons.filter_alt_off_outlined, size: 18),
               label: const Text('Limpiar'),
             ),
-          ],
         ],
       ),
     );
