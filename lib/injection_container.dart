@@ -1,4 +1,6 @@
+import 'package:dio/dio.dart';
 import 'package:get_it/get_it.dart';
+import 'package:gestor_agenda/core/constants/api_constants.dart';
 import 'package:gestor_agenda/core/network/dio_client.dart';
 import 'package:gestor_agenda/features/planner/data/datasources/agenda_remote_datasource.dart';
 import 'package:gestor_agenda/features/planner/data/repositories/agenda_repository_impl.dart';
@@ -49,5 +51,34 @@ Future<void> init({DioClient? dioClient}) async {
     );
 
   // Red.
-  sl.registerLazySingleton<DioClient>(() => dioClient ?? DioClient());
+  sl.registerLazySingleton<DioClient>(
+    () => dioClient ?? DioClient(dio: _crearDio()),
+  );
+}
+
+/// Tiempo máximo de espera de la app.
+///
+/// La API gratuita de Render se duerme tras unos minutos sin uso y tarda
+/// 30-50 s en despertar, más que los 15 s por defecto de [ApiConstants].
+/// Con 60 s la primera carga espera a que despierte en vez de fallar.
+const Duration _timeoutApp = Duration(seconds: 60);
+
+/// Mismo [Dio] que crea [DioClient] por defecto, pero con [_timeoutApp].
+Dio _crearDio() {
+  var baseUrl = ApiConstants.baseUrl.trim();
+  if (baseUrl.endsWith('/')) {
+    baseUrl = baseUrl.substring(0, baseUrl.length - 1);
+  }
+  return Dio(
+    BaseOptions(
+      baseUrl: baseUrl,
+      connectTimeout: _timeoutApp,
+      receiveTimeout: _timeoutApp,
+      sendTimeout: _timeoutApp,
+      headers: const <String, String>{
+        'Accept': 'application/json',
+        'Content-Type': 'application/json; charset=utf-8',
+      },
+    ),
+  );
 }
