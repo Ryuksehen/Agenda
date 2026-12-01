@@ -52,13 +52,15 @@ class AgendaCalendar extends StatelessWidget {
         formatButtonVisible: false,
         titleCentered: true,
         titleTextStyle: theme.textTheme.titleMedium ?? const TextStyle(),
-        leftChevronIcon: Icon(
-          Icons.chevron_left,
-          color: colors.onSurfaceVariant,
+        leftChevronIcon: Semantics(
+          label: 'Mes anterior',
+          button: true,
+          child: Icon(Icons.chevron_left, color: colors.onSurfaceVariant),
         ),
-        rightChevronIcon: Icon(
-          Icons.chevron_right,
-          color: colors.onSurfaceVariant,
+        rightChevronIcon: Semantics(
+          label: 'Mes siguiente',
+          button: true,
+          child: Icon(Icons.chevron_right, color: colors.onSurfaceVariant),
         ),
       ),
       daysOfWeekStyle: DaysOfWeekStyle(
