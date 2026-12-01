@@ -9,9 +9,12 @@ Aplicación Flutter (Android + Web) construida con **Clean Architecture**, base 
 | Recurso | Link |
 | --- | --- |
 | Repositorio | https://github.com/Ryuksehen/Agenda |
-| API (Swagger) | Pendiente · fase 2 |
+| API (Swagger) | https://agenda-hs33.onrender.com/docs |
+| Estado de la API | https://agenda-hs33.onrender.com/health · conexión a Neon: [`/health/db`](https://agenda-hs33.onrender.com/health/db) |
 | Web | Pendiente · fase 3 |
 | APK | Pendiente · fase 3 (pestaña **Releases → v1.0.0**) |
+
+> La API está en el plan gratuito de Render: se duerme tras unos minutos sin uso y la primera petición tarda entre 30 y 50 s en despertarla. La app espera hasta 60 s, así que la primera carga puede demorar; las siguientes son inmediatas. Antes de una demostración, abre `/health` para despertarla.
 
 ---
 
@@ -364,7 +367,9 @@ flutter run
 flutter test
 ```
 
-Para usar una API local desde el emulador Android: `flutter run --dart-define=API_URL=http://10.0.2.2:8000`.
+Por defecto la app usa la API de Render (`ApiConstants.baseUrl`). Para usar una API local desde el emulador Android: `flutter run --dart-define=API_URL=http://10.0.2.2:8000`.
+
+Para probar la API contra Neon sin abrir la app: `dart run tool/prueba_neon.dart` (agrega `--limpiar` para borrar los eventos de prueba al terminar).
 
 ---
 
